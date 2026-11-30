@@ -1,5 +1,26 @@
-# cybersecurity-penetration-testing-project-wk4
-Full black-box penetration test by identifying vulnerabilities and exploiting them to demonstrate their impact, and document the findings in a professional report.
+<div align="center">
+
+#  PENETRATION TESTING REPORT
+PENETRATION TESTING PROJECT - Mediroza General Hospital - 
+W4 | CYBERSECURITY |  NETWORKWALKS
+
+</div>
+
+| <br>Pentester Name<br /> Cybersecurity Professional | Rajesh Kadim |
+| :---: | :--- |
+| Program/Batch | Networkwalks - B084 |
+| Date | November 29, 2026 |
+| Project Type |  W4 - Penetration Testing & Vulnerability Assessment <br />|
+| Client Name |  Mediroza General Hospital <br />|
+| Client Target |  https://medirozahospital.com <br />|
+| Scope |  Full black-box penetration test. Identify vulnerabilities, exploit them to demonstrate real impact, and document all findings in a professional report. <br />|
+| Rules |  Testing limited to the target domain only. No social engineering. No denial of service. No testing outside agreed scope. <br />|
+| Authorization | Yes |
+
+## 1. Liability Disclaimer
+The activities performed on these devices were performed with secured written permission using my own permitted devices. Please do not repeat any of the steps below without written permission as unauthorized access can lead to criminal charges.
+
+# 
 
 ## Executive Summary 
 
