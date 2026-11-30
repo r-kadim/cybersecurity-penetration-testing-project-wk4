@@ -1,6 +1,19 @@
 # cybersecurity-penetration-testing-project-wk4
 Full black-box penetration test by identifying vulnerabilities and exploiting them to demonstrate their impact, and document the findings in a professional report.
 
+## Executive Summary 
+
+We were tasked with a black-box penetration test of the website medirozahospital.com identifying vulnerabilities and exploiting them to demonstrate their impact and document the findings. The testing is limited to the target domain only. No social engineering, denial of service, and no testing outside of agreed scope. Written authorisation was provided by client to conduct security testing on their web infrastructure.
+
+We were tasked with attacking the website and find the 3 confidential PDF lab reports, crack the encryption of these files and then finding the staff salaries and shareholder information of the hospital. After these are obtained we were tasked to write up a penetration report for the client.
+patients 
+
+
+
+
+
+
+
 ##  Reconnaissance
 
 First step of this project is to reconnaissance (also known as foot printing) the target website https://medirozahospital.com with due permission which we do by using the six Kali Linux tools we learned about in week 2 namely whois, whatweb, nslookup, curl, wafw00f and dnsrecon. Each tool reveals a different piece of the
