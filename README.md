@@ -14,7 +14,7 @@ W4 | CYBERSECURITY |  NETWORKWALKS
 | Client Name |  Mediroza General Hospital <br />|
 | Client Target |  https://medirozahospital.com <br />|
 | Scope |  Full black-box penetration test. Identify vulnerabilities, exploit them to demonstrate real impact, and document all findings in a professional report. <br />|
-| Rules |  Testing limited to the target domain only. No social engineering. No denial of service. No testing outside agreed scope. <br />|
+| Rules |  Testing limited to the target domain only. No social engineering, no denial of service and no testing outside of agreed scope. <br />|
 | Authorization | Yes |
 
 ## 1. Liability Disclaimer
@@ -54,6 +54,19 @@ target, and together they build a full profile of the target.
 <img width="779" height="435" alt="whois" src="https://github.com/user-attachments/assets/43b537dd-cccc-4ecc-a8b0-243aa8048b51" />
 
 This test reveals the registrar, registration and expiry dates, and name servers. We find out the registration server is http://www.namecheap.com. 
+
+Next, I try to learn what directories exist on the website and which are accessible. We know that all websites have a robots.txt file in the main website directory which is a plain text file that tells which pages of the site a person can access. There are technically several ways to do this.
+
+####  1. In Kali Linux Terminal and Command Prompt type curl https://medirozahospital.com/robots.txt 
+
+
+<img width="775" height="478" alt="curl" src="https://github.com/user-attachments/assets/bbd6e0a8-3d47-4f6c-948c-573bcf9c287c" />
+<img width="1103" height="605" alt="curl windows" src="https://github.com/user-attachments/assets/e9a9ac94-5a8a-4b6c-9b29-8ff68d7420a6" />
+
+
+####  2.  Type https://medirozahospital.com/robots.txt in your browser addressbar.
+
+<img width="1920" height="1029" alt="browser robot" src="https://github.com/user-attachments/assets/d49ab83b-722a-40e4-91ee-22e6f187259e" />
 
 ## Findings and Proof of Exploitation
 
