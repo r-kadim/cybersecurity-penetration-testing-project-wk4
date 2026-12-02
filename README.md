@@ -37,7 +37,17 @@ patients
 
 ###  Reconnaissance
 
-First step of this project is to reconnaissance (also known as foot printing) the target website https://medirozahospital.com with due permission which we do by using the six Kali Linux tools we learned about in week 2 namely whois, whatweb, nslookup, curl, wafw00f and dnsrecon. Each tool reveals a different piece of the
+First step of this project is to reconnaissance (also known as foot printing) the target website https://medirozahospital.com with due permission by first identifying any exposed entry points in the site. To do this I first browsed through the website. 
+
+<img width="467.5" height="581.75" alt="medirozahospital homepage" src="https://github.com/user-attachments/assets/27decc47-df4d-4934-9af4-9f2baff2d3b5" />
+
+It is found there are two obvious entry points on the site namely patient login and staff login.  
+<img width="955" height="462.5" alt="patient login" src="https://github.com/user-attachments/assets/9538d09b-bbe3-408a-8ad9-664ddc6361b7" />
+
+<img width="955" height="462.5" alt="staff login" src="https://github.com/user-attachments/assets/1e7f5a32-b32f-47c4-9b2f-988ae42fcc87" />
+
+
+using the six Kali Linux tools we learned about in week 2 namely whois, whatweb, nslookup, curl, wafw00f and dnsrecon. Each tool reveals a different piece of the
 target, and together they build a full profile of the target.
 
 ### $whois medirozahospital.com
