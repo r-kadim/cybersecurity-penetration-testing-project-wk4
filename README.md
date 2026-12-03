@@ -74,10 +74,11 @@ It is found there are two obvious entry points on the site namely patient login 
 </div>
 
 
-### $whois medirozahospital.com
-<img width="779" height="435" alt="whois" src="https://github.com/user-attachments/assets/43b537dd-cccc-4ecc-a8b0-243aa8048b51" />
-
-This test reveals the registrar, registration and expiry dates, and name servers. We find out the registration server is http://www.namecheap.com. 
+Then I tried to gain more information about the target site by entering the command $whois medirozahospital.com in the Kali Linux terminal.
+<div align="center">
+<img width="475.19" height="265.35" alt="whois" src="https://github.com/user-attachments/assets/43b537dd-cccc-4ecc-a8b0-243aa8048b51" />
+</div>
+This test revealed the registrar, registration and expiry dates, and name servers. We find out the registration server is http://www.namecheap.com. 
 
 Next, I try to learn what directories exist on the website and which are accessible. We know that all websites have a robots.txt file in the main website directory which is a plain text file that tells which pages of the site a person can access. There are technically several ways to do this.
 
