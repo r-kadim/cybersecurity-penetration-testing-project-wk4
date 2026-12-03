@@ -90,7 +90,10 @@ This proves the patient login page is vulnerable to SQL injection so now all we 
 
 <img width="1234" height="691" alt="patient reports visible" src="https://github.com/user-attachments/assets/c875adca-2feb-442f-b6fa-51d17639722f" />
 
-
+Downloaded the 3 patient files.
+[patient_report_1.pdf](https://github.com/user-attachments/files/35772235/patient_report_1.pdf)
+[patient_report_2.pdf](https://github.com/user-attachments/files/35772236/patient_report_2.pdf)
+[patient_report_3.pdf](https://github.com/user-attachments/files/35772237/patient_report_3.pdf)
 
 
 ## Findings and Proof of Exploitation
