@@ -1,4 +1,4 @@
-<div align="center">
+<img width="757" height="902" alt="report 3 password" src="https://github.com/user-attachments/assets/66035b5b-4044-4a35-aae4-ffbc4fb13fef" /><div align="center">
 
 #  PENETRATION TESTING REPORT
 PENETRATION TESTING PROJECT - Mediroza General Hospital - 
@@ -111,16 +111,40 @@ It specifically told us that the username does not exist instead of saying eithe
 This time it showed username admin is correct, but password is incorrect. So, we now know username admin is correct. Next we conducted a SQL injection test by placing " ' " after admin in the username field "admin' "
 <div align="center">
 <img width="500" height="391.593" alt="Sql proof" src="https://github.com/user-attachments/assets/028dba2a-7652-459f-8c51-963d537ed53c" />
-
+</div>
 This proves the patient login page is vulnerable to SQL injection so now all we had to do is add "--" and enter username as admin' -- . What this did was comment out everything after the username which bypassed the password check logging into the patient portal.
-
+<div align="center">
 <img width="700" height="395.38087" alt="patient reports visible" src="https://github.com/user-attachments/assets/c875adca-2feb-442f-b6fa-51d17639722f" />
-
+</div>
 Downloaded the 3 patient files.
 [patient_report_1.pdf](https://github.com/user-attachments/files/35772235/patient_report_1.pdf)
 [patient_report_2.pdf](https://github.com/user-attachments/files/35772236/patient_report_2.pdf)
 [patient_report_3.pdf](https://github.com/user-attachments/files/35772237/patient_report_3.pdf)
 
+###   Decrypt the downloaded patient files.
+
+1.  To decrypt the obtained pdf files I went to https://networkwalks.com/hash-calculator/ uploaded each patient pdf files obtained each hash and then went to https://networkwalks.com/password-cracker/ and pasted each hash.
+####   patient_report_1.pdf
+<div align="center">
+   <img width="389.5" height="404" alt="report 1 hash" src="https://github.com/user-attachments/assets/b5a9754b-e67e-4883-9e35-644f07420f9c" />
+<img width="382" height="456.5" alt="report 1 password" src="https://github.com/user-attachments/assets/9b27ac53-dd63-4901-8dbe-bf7ad0bb3c56" />
+</div>
+
+#### patient_report_2.pdf   
+<div align="center">
+<img width="387" height="404" alt="report 2 hash" src="https://github.com/user-attachments/assets/7ea2cce0-ac09-4422-b4f8-ef3630affc1a" />
+<img width="347.5" height="457.5" alt="report 2 password" src="https://github.com/user-attachments/assets/3037adbe-830e-4a31-9d1c-7eb3593574d9" />
+
+</div>
+
+#### patient_report_3.pdf 
+<div align="center">
+<img width="387" height="404" alt="report 3 hash" src="https://github.com/user-attachments/assets/160287f4-6ddf-406b-9a66-485af91a9bba" />
+
+
+<img width="378.5" height="451" alt="report 3 password" src="https://github.com/user-attachments/assets/a0553103-8a5b-48f7-944e-9bb936173669" />
+
+</div>
 
 ## Findings and Proof of Exploitation
 
