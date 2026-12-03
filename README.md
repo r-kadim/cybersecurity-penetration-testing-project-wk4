@@ -34,21 +34,45 @@ patients
 
 
 ## Scope and Methodology
+### Target https://medirozahospital.com/
 
+### Tools Used
+The table below lists each tool used in this report and its purpose.
+<div align="center">
+
+| **Tool**             | **Purpose**                                                                                        |
+| -------------------- | -------------------------------------------------------------------------------------------------- |
+| Kali Linux & Windows | Operating systems used for penetration testing activities                                          |
+| whois                | Find domain registration details (owner, dates, name servers).                                     |
+| curl                 | Read the HTTP response headers of the website.                                                     |
+| qpdf                 | A command line tool in Kali Linux that can decrypt a password protected PDF and save a clean copy  |
+| robot.txt            | A plain text file in a website main directory that tells which pages a person can or cannot access.|
+</div>
+
+### Approach Taken
+
+##### 1.  Reconnaissance — passive information gathering on the target domain.
+##### 2.  Identify obvious entry points to the site.
+##### 3.  Exploit the entry points, access the site, and gather the confidential data files.
+##### 3.  Decrypt the confidential data files review files for any further hidden information that can be expoited.
+##### 4.  Report findings with evidence and guidance to correct these issues.
+
+Limitations: As a black-box test, no credentials or internal documentation were supplied; all access was gained purely through externally observable weaknesses.
+## Findings and Proof of Exploitation
 ###  Reconnaissance
 
 First step of this project is to reconnaissance (also known as foot printing) the target website https://medirozahospital.com with due permission by first identifying any exposed entry points in the site. To do this I first browsed through the website. 
 
+<div align="center">
 <img width="467.5" height="581.75" alt="medirozahospital homepage" src="https://github.com/user-attachments/assets/27decc47-df4d-4934-9af4-9f2baff2d3b5" />
-
+</div>
 It is found there are two obvious entry points on the site namely patient login and staff login.  
-<img width="955" height="462.5" alt="patient login" src="https://github.com/user-attachments/assets/9538d09b-bbe3-408a-8ad9-664ddc6361b7" />
+<div align="center">
+<img width="477.5" height="231.25" alt="patient login" src="https://github.com/user-attachments/assets/9538d09b-bbe3-408a-8ad9-664ddc6361b7" />
 
-<img width="955" height="462.5" alt="staff login" src="https://github.com/user-attachments/assets/1e7f5a32-b32f-47c4-9b2f-988ae42fcc87" />
+<img width="477.5" height="231.25" alt="staff login" src="https://github.com/user-attachments/assets/1e7f5a32-b32f-47c4-9b2f-988ae42fcc87" />
+</div>
 
-
-using the six Kali Linux tools we learned about in week 2 namely whois, whatweb, nslookup, curl, wafw00f and dnsrecon. Each tool reveals a different piece of the
-target, and together they build a full profile of the target.
 
 ### $whois medirozahospital.com
 <img width="779" height="435" alt="whois" src="https://github.com/user-attachments/assets/43b537dd-cccc-4ecc-a8b0-243aa8048b51" />
