@@ -78,36 +78,35 @@ Then I tried to gain more information about the target site by entering the comm
 <div align="center">
 <img width="475.19" height="265.35" alt="whois" src="https://github.com/user-attachments/assets/43b537dd-cccc-4ecc-a8b0-243aa8048b51" />
 </div>
-This test revealed the registrar, registration and expiry dates, and name servers. We find out the registration server is http://www.namecheap.com. 
 
-Next, I try to learn what directories exist on the website and which are accessible. We know that all websites have a robots.txt file in the main website directory which is a plain text file that tells which pages of the site a person can access. There are technically several ways to do this.
+This test revealed the registrar, registration and expiry dates, and name servers. We find out the registration server is http://www.namecheap.com. Next, I try to learn what directories exist on the website, and which are accessible. We know that all websites have a robots.txt file in the main website directory which is a plain text file that tells which pages of the site a person can access.  There are technically several ways to do this, but the most common ways are listed below.
 
-####  1. In Kali Linux Terminal and Command Prompt type curl https://medirozahospital.com/robots.txt 
+####  A. In Kali Linux Terminal and Windows Command Prompt type curl https://medirozahospital.com/robots.txt 
 
+<div align="center">
+<img width="500" height="308.3871" alt="curl" src="https://github.com/user-attachments/assets/bbd6e0a8-3d47-4f6c-948c-573bcf9c287c" />
+<img width="500" height="274.25204" alt="curl windows" src="https://github.com/user-attachments/assets/e9a9ac94-5a8a-4b6c-9b29-8ff68d7420a6" />
+</div>
 
-<img width="775" height="478" alt="curl" src="https://github.com/user-attachments/assets/bbd6e0a8-3d47-4f6c-948c-573bcf9c287c" />
-<img width="1103" height="605" alt="curl windows" src="https://github.com/user-attachments/assets/e9a9ac94-5a8a-4b6c-9b29-8ff68d7420a6" />
+####  B.  Type https://medirozahospital.com/robots.txt in your browser addressbar.
+<div align="center">
+<img width="500" height="267.96875" alt="browser robot" src="https://github.com/user-attachments/assets/d49ab83b-722a-40e4-91ee-22e6f187259e" />
+</div>
+Using one of the methods above we learned that there are three directories namely /patient, /staff, and /old where all three are listed as disallow. This indirectly tells us that there is some important information in these directories. 
 
+Our task was to attack the website and find the three confidential lab reports of the patients so we must try to access the patient portal wihich immediately took me to a patient login page.
 
-####  2.  Type https://medirozahospital.com/robots.txt in your browser addressbar.
+<img width="500" height="336.5468887" alt="patient login" src="https://github.com/user-attachments/assets/285490a4-0581-4888-bb13-2c9584a70980" />
 
-<img width="1920" height="1029" alt="browser robot" src="https://github.com/user-attachments/assets/d49ab83b-722a-40e4-91ee-22e6f187259e" />
+I tried a fake random username "rajesh" and password "test1234" where I immediately noticed the first security problem.
 
-Using one of the methods above we learned that there are three directories namely /patient, /staff, and /old where all three are listed as disallow. This indirectly tells us that there is important information in these directories. 
+<img width="500" height="383.37802" alt="patient login error" src="https://github.com/user-attachments/assets/d4a97850-06b6-43e0-9da5-472978b9b623" />
 
-Our task is to attack the website and find the three confidential lab reports of the patients so we must try to access the patient portal wihich immediately took us to a patient login page.
-
-<img width="1141" height="768" alt="patient login" src="https://github.com/user-attachments/assets/285490a4-0581-4888-bb13-2c9584a70980" />
-
-We tried a fake random username "rajesh" and password "test1234" where immediately we noticed the first security problem.
-
-<img width="1119" height="858" alt="patient login error" src="https://github.com/user-attachments/assets/d4a97850-06b6-43e0-9da5-472978b9b623" />
-
-It specifically tells us that the username does not exist instead of saying either username or password is incorrect. So now we tried username admin with the random password "test 1234" again.
+It specifically told us that the username does not exist instead of saying either username or password is incorrect. So now we tried username admin with the random password "test 1234" again.
 
 <img width="1132" height="888" alt="admin error" src="https://github.com/user-attachments/assets/eff4673f-99ec-4df9-9a16-5b8c607e32c4" />
 
-This showed username admin is correct, but password is incorrect. So we now know username admin is correct. Next we conducted a SQL injection test by placing " ' " after admin in the username field "admin' "
+This time it showed username admin is correct, but password is incorrect. So, we now know username admin is correct. Next we conducted a SQL injection test by placing " ' " after admin in the username field "admin' "
 
 <img width="1130" height="885" alt="Sql proof" src="https://github.com/user-attachments/assets/028dba2a-7652-459f-8c51-963d537ed53c" />
 
