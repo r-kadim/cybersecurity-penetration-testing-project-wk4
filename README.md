@@ -68,6 +68,31 @@ Next, I try to learn what directories exist on the website and which are accessi
 
 <img width="1920" height="1029" alt="browser robot" src="https://github.com/user-attachments/assets/d49ab83b-722a-40e4-91ee-22e6f187259e" />
 
+Using one of the methods above we learned that there are three directories namely /patient, /staff, and /old where all three are listed as disallow. This indirectly tells us that there is important information in these directories. 
+
+Our task is to attack the website and find the three confidential lab reports of the patients so we must try to access the patient portal wihich immediately took us to a patient login page.
+
+<img width="1141" height="768" alt="patient login" src="https://github.com/user-attachments/assets/285490a4-0581-4888-bb13-2c9584a70980" />
+
+We tried a fake random username "rajesh" and password "test1234" where immediately we noticed the first security problem.
+
+<img width="1119" height="858" alt="patient login error" src="https://github.com/user-attachments/assets/d4a97850-06b6-43e0-9da5-472978b9b623" />
+
+It specifically tells us that the username does not exist instead of saying either username or password is incorrect. So now we tried username admin with the random password "test 1234" again.
+
+<img width="1132" height="888" alt="admin error" src="https://github.com/user-attachments/assets/eff4673f-99ec-4df9-9a16-5b8c607e32c4" />
+
+This showed username admin is correct, but password is incorrect. So we now know username admin is correct. Next we conducted a SQL injection test by placing " ' " after admin in the username field "admin' "
+
+<img width="1130" height="885" alt="Sql proof" src="https://github.com/user-attachments/assets/028dba2a-7652-459f-8c51-963d537ed53c" />
+
+This proves the patient login page is vulnerable to SQL injection so now all we had to do is add "--" and enter username as admin' -- . What this did was comment out everything after the username which bypassed the password check logging into the patient portal.
+
+<img width="1234" height="691" alt="patient reports visible" src="https://github.com/user-attachments/assets/c875adca-2feb-442f-b6fa-51d17639722f" />
+
+
+
+
 ## Findings and Proof of Exploitation
 
 ## Risk Rating
