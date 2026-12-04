@@ -94,7 +94,9 @@ This test revealed the registrar, registration and expiry dates, and name server
 </div>
 Using one of the methods above we learned that there are three directories namely /patient, /staff, and /old where all three are listed as disallow. This indirectly tells us that there is some important information in these directories. 
 
+
 Our task was to attack the website and find the three confidential lab reports of the patients so we must try to access the patient portal wihich immediately took me to a patient login page.
+
 <div align="center">
 <img width="500" height="336.5468887" alt="patient login" src="https://github.com/user-attachments/assets/285490a4-0581-4888-bb13-2c9584a70980" />
 </div>
@@ -108,7 +110,7 @@ It specifically told us that the username does not exist instead of saying eithe
 <div align="center">
 <img width="500" height="392.2262" alt="admin error" src="https://github.com/user-attachments/assets/eff4673f-99ec-4df9-9a16-5b8c607e32c4" />
 </div>
-This time it showed username admin is correct, but password is incorrect. So, we now know username admin is correct. Next we conducted a SQL injection test by placing " ' " after admin in the username field "admin' "
+This time it showed username admin is correct, but password is incorrect. So, I know username admin is correct. Next I conducted a SQL injection test by placing " ' " after admin in the username field "admin' "
 <div align="center">
 <img width="500" height="391.593" alt="Sql proof" src="https://github.com/user-attachments/assets/028dba2a-7652-459f-8c51-963d537ed53c" />
 </div>
@@ -169,31 +171,110 @@ Final task of this project was to find the salaries of all hospital employees an
 
 qpdf --password='123456' --decrypt patient_report_1.pdf report1_open.pdf
 
-qpdf --password='password' --decrypt patient_report_2.pdf report2_open.pdf
-
-qpdf --password='!@#$%^&' --decrypt patient_report_3.pdf report3_open.pdf   
-
 [report1_open.pdf](https://github.com/user-attachments/files/35843386/report1_open.pdf)
 
+qpdf --password='password' --decrypt patient_report_2.pdf report2_open.pdf
+
 [report2_open.pdf](https://github.com/user-attachments/files/35843387/report2_open.pdf)
+
+qpdf --password='!@#$%^&' --decrypt patient_report_3.pdf report3_open.pdf   
 
 [report3_open.pdf](https://github.com/user-attachments/files/35843388/report3_open.pdf)
 
 Then I obtained the metadata of each of the decrypted pdf files using the tool exiftool in Kali Linux .
 
+<div align="center">
+   
+<img width="389.5" height="242.5" alt="metadata report 1" src="https://github.com/user-attachments/assets/bb219d91-40a3-4630-b197-6de5397680c4" />
 
-<img width="779" height="485" alt="metadata report 1" src="https://github.com/user-attachments/assets/bb219d91-40a3-4630-b197-6de5397680c4" />
+<img width="388" height="242" alt="metadata report 2" src="https://github.com/user-attachments/assets/edcd15c2-7595-4a73-86df-3d33dfe79836" />
 
-<img width="776" height="484" alt="metadata report 2" src="https://github.com/user-attachments/assets/edcd15c2-7595-4a73-86df-3d33dfe79836" />
+ </div>
+<div align="center">
+   
+<img width="389.5" height="240" alt="metadata report 3" src="https://github.com/user-attachments/assets/4b048aa8-4bbe-42fa-9f1a-c6110fcde787" />
+</div>
 
-<img width="779" height="480" alt="metadata report 3" src="https://github.com/user-attachments/assets/4b048aa8-4bbe-42fa-9f1a-c6110fcde787" />
+In report 3 it revealed the author is j.malik and revealed /old directory I saw in robots.txt is the backup of the domain. I opened the directory in my browser which was not locked despite saying disallowed in robot.txt. This directory has a file named mediroza_db_backup_2019.sql which I downloaded to see what information it contained. With the help of ChatGPT I converted the file to a more readable format listing the employees with salary information and shareholders with their holdings.
 
-In report 3 it revealed the author is j.malik and revealed /old directory I saw in robots.txt is the backup of the domain. I opened the directory in my browser which was not locked despite saying disallowed in robot.txt. This directory has a file named mediroza_db_backup_2019.sql which was dowloaded to see what information it contained. 
+<div align="center">
+
+| **Mediroza General Hospital** | **- Staff Salary Database**| | | |
+|---|---|---|---|---|
+| **No.** | **Employee Name** | **Job Title** | **Department** | **Monthly Salary (ZAR)** |
+| 1 | Dr. Rajesh Naidoo | Chief Pathologist | Diagnostics Lab | 138,000 |
+| 2 | Sarah Botha | Chief Financial Officer | Finance | 152,000 |
+| 3 | Dr. Johan van der Merwe | Medical Director | Management | 160,000 |
+| 4 | Dr. Anita Naicker | Consultant Cardiologist | Cardiology | 132,000 |
+| 5 | Dr. Ahmed Kara | Consultant Physician | Internal Medicine | 128,000 |
+| 6 | Dr. Yusuf Cassim | Senior Registrar | Emergency & Trauma | 74,000 |
+| 7 | Michael Roberts | HR Director | Human Resources | 96,000 |
+| 8 | Susan Pretorius | HR Officer | Human Resources | 32,000 |
+| 9 | Jameel Malik | IT Systems Administrator | IT | 58,000 |
+| 10 | Thabo Molefe | Network Engineer | IT | 46,000 |
+| 11 | Nomvula Khumalo | Registered Nurse | Emergency & Trauma | 34,000 |
+| 12 | Lerato Mokoena | Registered Nurse | Pediatrics | 33,000 |
+| 13 | Bongani Ndlovu | Registered Nurse | Cardiology | 35,000 |
+| 14 | Zanele Mahlangu | Nursing Sister | Theatre | 42,000 |
+| 15 | Kagiso Sithole | Pharmacist | Pharmacy | 61,000 |
+| 16 | Naledi Zulu | Pharmacy Assistant | Pharmacy | 26,000 |
+| 17 | Themba Nkosi | Radiographer | Radiology | 44,000 |
+| 18 | Palesa Radebe | Radiographer | Radiology | 43,000 |
+| 19 | Deepak Pillay | Lab Technologist | Diagnostics Lab | 41,000 |
+| 20 | Kavitha Govender | Lab Technician | Diagnostics Lab | 35,000 |
+| 21 | Dr. Suresh Moodley | Consultant Radiologist | Radiology | 130,000 |
+| 22 | Dr. Fatima Patel | Pediatrician | Pediatrics | 118,000 |
+| 23 | Nisha Singh | Physiotherapist | Rehabilitation | 48,000 |
+| 24 | Dr. Vikram Chetty | Anaesthetist | Theatre | 135,000 |
+| 25 | David Smith | Facilities Manager | Operations | 52,000 |
+| 26 | Karen O'Connor | Billing Administrator | Finance | 29,000 |
+| 27 | James Wilson | Security Supervisor | Operations | 27,000 |
+| 28 | Linda Fourie | Receptionist | Front Office | 19,000 |
+| 29 | Peter van Wyk | Procurement Officer | Supply Chain | 38,000 |
+| 30 | Andile Mbeki | Ward Clerk | Administration | 21,000 |
+| | | | | |
+|**Salary Summary**|||||
+||||||
+| **TOTAL EMPLOYEES:**|  **30** | | **Monthly Payroll** | **R1,774,000** |
+||||||
+|Total Monthly Payroll:|R1,774,000||Average Monthly Salary:|R59,133.33|
+||||||
+|Highest Salary::|R160,000||Lowest Salary:|R19,000|
+||||||
+
+ </div>
+<div align="center">
+
+| **Mediroza General Hospital**  | **–  Shareholder Database**| | |
+|---|---|---|---|
+| **No.** | **Shareholder Name** | **Share Percentage** | **Share Class** |
+| 1 | Dr. Rajesh Naidoo | 18% | Ordinary |
+| 2 | Cedar Health Holdings (Pty) Ltd | 15% | Ordinary |
+| 3 | Dr. Johan van der Merwe | 12% | Ordinary |
+| 4 | Reddy Family Trust | 11% | Ordinary |
+| 5 | Thabo Molefe | 10% | Ordinary |
+| 6 | Sarah Botha | 9% | Ordinary |
+| 7 | Dr. Ahmed Kara | 8% | Preferential |
+| 8 | Naledi Zulu | 7% | Ordinary |
+| 9 | Michael Roberts | 6% | Ordinary |
+| 10 | Dr. Vikram Chetty | 4% | Preferential |
+| | | | |
+| **TOTAL SHAREHOLDERS:** | 10| **100%** | |
+| | | | |
+| **Shareholding Summary** | | | |
+| **Metric** | **Result** | | |
+| Total Shareholders | 10 | | |
+| Total Ownership | 100% | | |
+| Ordinary Shareholding | 78% | | |
+| Preferential Shareholding | 22% | | |
+| Total Shares Held | 1,000,000 | | |
+
+ </div>
 
 
+In the staff list I noticed an employee named Jameel Malik whose email address is j.malik linking him back to the author of report3 metadata who left the comment for the backup data. He happens to be the IT Systems Administrator of Mediroza Hospital.
 
-
-
+<img width="500" height="256.74326" alt="jmalik" src="https://github.com/user-attachments/assets/cff3a681-5d75-4758-b895-777a2a9705ed" />
 
 ## Findings and Proof of Exploitation
 
