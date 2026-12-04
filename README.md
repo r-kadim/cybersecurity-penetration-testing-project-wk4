@@ -168,8 +168,33 @@ Downloaded the 3 patient files.
 Final task of this project was to find the salaries of all hospital employees and the shareholder information of the hospital. To do this I assumed something must be hidden in the metadata of the patient files I gained access to. To read the metadata I first made a decrypted copy of the three patient files by using qpdf tool which is a command line tool that can decrypt a password protected PDF and save a clean copy in Kali Linux. 
 
 qpdf --password='123456' --decrypt patient_report_1.pdf report1_open.pdf
+
 qpdf --password='password' --decrypt patient_report_2.pdf report2_open.pdf
+
 qpdf --password='!@#$%^&' --decrypt patient_report_3.pdf report3_open.pdf   
+
+[report1_open.pdf](https://github.com/user-attachments/files/35843386/report1_open.pdf)
+
+[report2_open.pdf](https://github.com/user-attachments/files/35843387/report2_open.pdf)
+
+[report3_open.pdf](https://github.com/user-attachments/files/35843388/report3_open.pdf)
+
+Then I obtained the metadata of each of the decrypted pdf files using the tool exiftool in Kali Linux .
+
+
+<img width="779" height="485" alt="metadata report 1" src="https://github.com/user-attachments/assets/bb219d91-40a3-4630-b197-6de5397680c4" />
+
+<img width="776" height="484" alt="metadata report 2" src="https://github.com/user-attachments/assets/edcd15c2-7595-4a73-86df-3d33dfe79836" />
+
+<img width="779" height="480" alt="metadata report 3" src="https://github.com/user-attachments/assets/4b048aa8-4bbe-42fa-9f1a-c6110fcde787" />
+
+In report 3 it revealed the author is j.malik and revealed /old directory I saw in robots.txt is the backup of the domain. I opened the directory in my browser which was not locked despite saying disallowed in robot.txt. This directory has a file named mediroza_db_backup_2019.sql which was dowloaded to see what information it contained. 
+
+
+
+
+
+
 ## Findings and Proof of Exploitation
 
 ## Risk Rating
