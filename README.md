@@ -130,7 +130,7 @@ Downloaded the 3 patient files.
 
 ###   Decrypt the downloaded patient files.
 
-1.  To decrypt the obtained pdf files I went to https://networkwalks.com/hash-calculator/ uploaded each patient pdf files obtained each hash and then went to https://networkwalks.com/password-cracker/ and pasted each hash.
+   1.     To decrypt the obtained pdf files I went to https://networkwalks.com/hash-calculator/ uploaded each patient pdf files obtained each hash and then went to https://networkwalks.com/password-cracker/ and pasted each hash.
 ####   patient_report_1.pdf
 <div align="center">
    <img width="389.5" height="404" alt="report 1 hash" src="https://github.com/user-attachments/assets/b5a9754b-e67e-4883-9e35-644f07420f9c" />
@@ -160,7 +160,7 @@ Report screenshot excluded from report due to patient privacy issues.
 
 </div>
 
-2.  For patient 3 report the decrypter site did not have a sufficient wordlist to decrypt the file so I sought another method to decrypt it by uploading a personal password list JTR_default_password.txt to https://networkwalks.com/password-cracker/ and retried cracking the file with success. 
+   2.     For patient 3 report the decrypter site did not have a sufficient wordlist to decrypt the file so I sought another method to decrypt it by uploading a personal password list JTR_default_password.txt to https://networkwalks.com/password-cracker/ and retried cracking the file with success. 
 
    <div align="center">
 Report screenshot excluded from report due to patient privacy issues. 
