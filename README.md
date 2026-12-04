@@ -1,5 +1,5 @@
-<img width="757" height="902" alt="report 3 password" src="https://github.com/user-attachments/assets/66035b5b-4044-4a35-aae4-ffbc4fb13fef" /><div align="center">
-
+<div align="center">
+   
 #  PENETRATION TESTING REPORT
 PENETRATION TESTING PROJECT - Mediroza General Hospital - 
 W4 | CYBERSECURITY |  NETWORKWALKS
@@ -130,11 +130,18 @@ Downloaded the 3 patient files.
 <img width="382" height="456.5" alt="report 1 password" src="https://github.com/user-attachments/assets/9b27ac53-dd63-4901-8dbe-bf7ad0bb3c56" />
 </div>
 
+<div align="center">
+<img width="560" height="774" alt="report 1" src="https://github.com/user-attachments/assets/3098543f-b7aa-439a-9e06-13655cfe2609" />
+</div>
+
 #### patient_report_2.pdf   
 <div align="center">
 <img width="387" height="404" alt="report 2 hash" src="https://github.com/user-attachments/assets/7ea2cce0-ac09-4422-b4f8-ef3630affc1a" />
 <img width="347.5" height="457.5" alt="report 2 password" src="https://github.com/user-attachments/assets/3037adbe-830e-4a31-9d1c-7eb3593574d9" />
+</div>
 
+<div align="center">
+<img width="560" height="774" alt="report 2" src="https://github.com/user-attachments/assets/ab32e9f9-1753-4db6-9fd1-3d2decd7dd8b" />
 </div>
 
 #### patient_report_3.pdf 
@@ -146,6 +153,16 @@ Downloaded the 3 patient files.
 
 </div>
 
+2.  For patient 3 report the decrypter site did not have a sufficient wordlist to decrypt the file so I sought another method to decrypt it by uploading a personal password list JTR_default_password.txt to https://networkwalks.com/password-cracker/ and retried cracking the file with success. 
+
+   <div align="center">
+<img width="563" height="774" alt="report 3" src="https://github.com/user-attachments/assets/59578e90-a4f3-4e6a-a6bd-dba873d940a9" />
+<img width="400" height="488.2431" alt="report 3 password with uploaded list" src="https://github.com/user-attachments/assets/f455c893-d6df-4ba7-95a1-0483c35079fe" />
+
+
+   </div>
+    
+   
 ## Findings and Proof of Exploitation
 
 ## Risk Rating
