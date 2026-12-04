@@ -57,7 +57,7 @@ The table below lists each tool used in this report and its purpose.
 ##### 3.  Decrypt the confidential data files review files for any further hidden information that can be expoited.
 ##### 4.  Report findings with evidence and guidance to correct these issues.
 
-Limitations: As a black-box test, no credentials or internal documentation were supplied; all access was gained purely through externally observable weaknesses.
+Limitations: No credentials were supplied; all access was gained purely through externally observable weaknesses.
 ## Findings and Proof of Exploitation
 ###  Reconnaissance
 
@@ -261,6 +261,9 @@ In report 3 it revealed the author is j.malik and he revealed /old directory I s
 ||||||
 
  </div>
+
+This revealed there are 30 staff members and that Dr. Johan van der Merwe is the highest paid staff member in Mediroza Hospital as its medical director. It also revealed that the hospital spends R1,774,000 monthly to pay its entire staff.
+ 
 <div align="center">
 
 | **Mediroza General Hospital**  | **–  Shareholder Database**| | |
@@ -289,12 +292,12 @@ In report 3 it revealed the author is j.malik and he revealed /old directory I s
 
  </div>
 
+This revealed that some staff members are also shareholders of the hospital. It revealed Dr. Rajesh Naidoo is the largest shareholder as well as staff followed by Dr. Johan van der Merwe who is the second highest individual shareholder. We also learned there are a total of 10 shareholders.
+ 
 
 In the staff list I noticed an employee named Jameel Malik whose email address is j.malik linking him back to the author of report3 metadata who left the comment for the backup data. He happens to be the IT Systems Administrator of Mediroza Hospital.
 
 <img width="500" height="256.74326" alt="jmalik" src="https://github.com/user-attachments/assets/cff3a681-5d75-4758-b895-777a2a9705ed" />
-
-## 
 
 ## Risk Rating
 
@@ -309,9 +312,7 @@ In the staff list I noticed an employee named Jameel Malik whose email address i
 | 7 | Forgotten backup folder with directory listing enabled | `old/` | Critical |
 | 8 | Confidential staff salaries and shareholder data in plain text | `old/mediroza_db_backup_2019.sql` | Critical |
 
-
-
-## Risk Summary
+### Risk Summary
 
 | Risk Level | Count |
 |---|:---:|
