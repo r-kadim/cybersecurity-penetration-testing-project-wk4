@@ -156,13 +156,20 @@ Downloaded the 3 patient files.
 2.  For patient 3 report the decrypter site did not have a sufficient wordlist to decrypt the file so I sought another method to decrypt it by uploading a personal password list JTR_default_password.txt to https://networkwalks.com/password-cracker/ and retried cracking the file with success. 
 
    <div align="center">
-<img width="563" height="774" alt="report 3" src="https://github.com/user-attachments/assets/59578e90-a4f3-4e6a-a6bd-dba873d940a9" />
+<img width="563" height="774" alt="report 3" src="https://github.com/user-attachments/assets/59578e90-a4f3-4e6a-a6bd-dba873d940a9" />    
+      
 <img width="400" height="488.2431" alt="report 3 password with uploaded list" src="https://github.com/user-attachments/assets/f455c893-d6df-4ba7-95a1-0483c35079fe" />
 
 
    </div>
-    
-   
+
+###   Find the Critical Data exposure.
+
+Final task of this project was to find the salaries of all hospital employees and the shareholder information of the hospital. To do this I assumed something must be hidden in the metadata of the patient files I gained access to. To read the metadata I first made a decrypted copy of the three patient files by using qpdf tool which is a command line tool that can decrypt a password protected PDF and save a clean copy in Kali Linux. 
+
+qpdf --password='123456' --decrypt patient_report_1.pdf report1_open.pdf
+qpdf --password='password' --decrypt patient_report_2.pdf report2_open.pdf
+qpdf --password='!@#$%^&' --decrypt patient_report_3.pdf report3_open.pdf   
 ## Findings and Proof of Exploitation
 
 ## Risk Rating
