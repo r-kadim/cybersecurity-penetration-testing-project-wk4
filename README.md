@@ -64,18 +64,26 @@ Limitations: As a black-box test, no credentials or internal documentation were 
 First step of this project is to reconnaissance (also known as foot printing) the target website https://medirozahospital.com with due permission by first identifying any exposed entry points in the site. To do this I first browsed through the website. 
 
 <div align="center">
+   
 <img width="467.5" height="581.75" alt="medirozahospital homepage" src="https://github.com/user-attachments/assets/27decc47-df4d-4934-9af4-9f2baff2d3b5" />
+
 </div>
+
 It is found there are two obvious entry points on the site namely patient login and staff login.  
+
 <div align="center">
+   
 <img width="477.5" height="231.25" alt="patient login" src="https://github.com/user-attachments/assets/9538d09b-bbe3-408a-8ad9-664ddc6361b7" />
 
 <img width="477.5" height="231.25" alt="staff login" src="https://github.com/user-attachments/assets/1e7f5a32-b32f-47c4-9b2f-988ae42fcc87" />
+
 </div>
 
 
 Then I tried to gain more information about the target site by entering the command $whois medirozahospital.com in the Kali Linux terminal.
+
 <div align="center">
+   
 <img width="475.19" height="265.35" alt="whois" src="https://github.com/user-attachments/assets/43b537dd-cccc-4ecc-a8b0-243aa8048b51" />
 </div>
 
@@ -119,9 +127,6 @@ This proves the patient login page is vulnerable to SQL injection so now all we 
 <img width="700" height="395.38087" alt="patient reports visible" src="https://github.com/user-attachments/assets/c875adca-2feb-442f-b6fa-51d17639722f" />
 </div>
 Downloaded the 3 patient files.
-[patient_report_1.pdf](https://github.com/user-attachments/files/35772235/patient_report_1.pdf)
-[patient_report_2.pdf](https://github.com/user-attachments/files/35772236/patient_report_2.pdf)
-[patient_report_3.pdf](https://github.com/user-attachments/files/35772237/patient_report_3.pdf)
 
 ###   Decrypt the downloaded patient files.
 
@@ -133,7 +138,7 @@ Downloaded the 3 patient files.
 </div>
 
 <div align="center">
-<img width="560" height="774" alt="report 1" src="https://github.com/user-attachments/assets/3098543f-b7aa-439a-9e06-13655cfe2609" />
+Report screenshot excluded from report due to patient privacy issues.
 </div>
 
 #### patient_report_2.pdf   
@@ -143,7 +148,7 @@ Downloaded the 3 patient files.
 </div>
 
 <div align="center">
-<img width="560" height="774" alt="report 2" src="https://github.com/user-attachments/assets/ab32e9f9-1753-4db6-9fd1-3d2decd7dd8b" />
+Report screenshot excluded from report due to patient privacy issues.
 </div>
 
 #### patient_report_3.pdf 
@@ -158,8 +163,10 @@ Downloaded the 3 patient files.
 2.  For patient 3 report the decrypter site did not have a sufficient wordlist to decrypt the file so I sought another method to decrypt it by uploading a personal password list JTR_default_password.txt to https://networkwalks.com/password-cracker/ and retried cracking the file with success. 
 
    <div align="center">
-<img width="563" height="774" alt="report 3" src="https://github.com/user-attachments/assets/59578e90-a4f3-4e6a-a6bd-dba873d940a9" />    
+Report screenshot excluded from report due to patient privacy issues. 
       
+</div>
+        <div align="center">
 <img width="400" height="488.2431" alt="report 3 password with uploaded list" src="https://github.com/user-attachments/assets/f455c893-d6df-4ba7-95a1-0483c35079fe" />
 
 
@@ -171,15 +178,26 @@ Final task of this project was to find the salaries of all hospital employees an
 
 qpdf --password='123456' --decrypt patient_report_1.pdf report1_open.pdf
 
-[report1_open.pdf](https://github.com/user-attachments/files/35843386/report1_open.pdf)
+<div align="center">
+
+   Decrypted report file excluded from report due to patient privacy issues. 
+
+</div>
 
 qpdf --password='password' --decrypt patient_report_2.pdf report2_open.pdf
 
-[report2_open.pdf](https://github.com/user-attachments/files/35843387/report2_open.pdf)
+<div align="center">
+
+   Decrypted report file excluded from report due to patient privacy issues. 
+</div>
 
 qpdf --password='!@#$%^&' --decrypt patient_report_3.pdf report3_open.pdf   
 
-[report3_open.pdf](https://github.com/user-attachments/files/35843388/report3_open.pdf)
+<div align="center">
+
+   Decrypted report file excluded from report due to patient privacy issues. 
+
+</div>
 
 Then I obtained the metadata of each of the decrypted pdf files using the tool exiftool in Kali Linux .
 
@@ -195,7 +213,7 @@ Then I obtained the metadata of each of the decrypted pdf files using the tool e
 <img width="389.5" height="240" alt="metadata report 3" src="https://github.com/user-attachments/assets/4b048aa8-4bbe-42fa-9f1a-c6110fcde787" />
 </div>
 
-In report 3 it revealed the author is j.malik and revealed /old directory I saw in robots.txt is the backup of the domain. I opened the directory in my browser which was not locked despite saying disallowed in robot.txt. This directory has a file named mediroza_db_backup_2019.sql which I downloaded to see what information it contained. With the help of ChatGPT I converted the file to a more readable format listing the employees with salary information and shareholders with their holdings.
+In report 3 it revealed the author is j.malik and he revealed /old directory I saw in robots.txt is the backup of the domain. I opened the directory in my browser which was not locked despite saying disallowed in robot.txt. This directory has a file named mediroza_db_backup_2019.sql which I downloaded to see what information it contained. With the help of ChatGPT I converted the file to a more readable format listing the employees with salary information and shareholders with their holdings.
 
 <div align="center">
 
@@ -276,8 +294,32 @@ In the staff list I noticed an employee named Jameel Malik whose email address i
 
 <img width="500" height="256.74326" alt="jmalik" src="https://github.com/user-attachments/assets/cff3a681-5d75-4758-b895-777a2a9705ed" />
 
-## Findings and Proof of Exploitation
+## 
 
 ## Risk Rating
 
+| No. | Vulnerability | Location | Risk |
+|:---:|---|---|:---:|
+| 1 | Username enumeration on patient login page | `patient/login.php` | Medium |
+| 2 | SQL detection in patient login | `patient/login.php` | Medium |
+| 3 | SQL injection login bypass | `patient/login.php` | Critical |
+| 4 | Encrypted PDFs accessible after login bypass | `patient/reports/` | High |
+| 5 | Weak PDF passwords easily crackable with a wordlist | `patient_report_*.pdf` | High |
+| 6 | Sensitive metadata left in patient PDF files | `patient_report_3.pdf` | Medium |
+| 7 | Forgotten backup folder with directory listing enabled | `old/` | Critical |
+| 8 | Confidential staff salaries and shareholder data in plain text | `old/mediroza_db_backup_2019.sql` | Critical |
+
+
+
+## Risk Summary
+
+| Risk Level | Count |
+|---|:---:|
+| Critical | 3 |
+| High | 2 |
+| Medium | 2 |
+| **Total** | **7** |
+
 ## Recommendations and Remediation
+
+There are a few security vulnerabilities for https://medirozahospital.com which needs to be reviewed. The patient login page specifically points out a username is incorrect instead of vaguely telling either your username or password is incorrect. This vulnerability allows a malicious person to easily guess a username and go on from there.  It is highly recommended that the login page gives the same error message for incorrect username or password and never reveal which one is actually incorrect. SQL injections raw user input should be disabled by default and bypass commands should not be allowed. The patient report pdf files have relatively weak passwords and should be changed immediately to passwords that cannot be easily guessed by a wordlist. Patient report pdf files should not contain any server side metadata and should be stripped before distribution unlike what happened with patient_report_3.pdf. The command exiftool -all= filename.pdf will clean all the metadata from the file. Directory listing should be disabled for inaccessible folders and highly recommended not to list any backup files within these directories and moved to a hidden portion of the site that is not openly accessible like /old or /old directory should be locked from public access. It is ill advisable to have shareholder information within the same file as the staff information and recommended put each information in a separate file.
